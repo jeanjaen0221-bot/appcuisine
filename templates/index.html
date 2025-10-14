@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Cuisine Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <div class="max-w-5xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Générateur de Fiche Cuisine</h1>
+    <div class="bg-white rounded shadow p-4 mb-6">
+      <form method="post" action="/generate">
+        <label for="raw_text" class="block text-sm font-medium text-gray-700 mb-2">Collez ici le texte brut des réservations</label>
+        <textarea id="raw_text" name="raw_text" rows="10" class="w-full border border-gray-300 rounded p-3 font-mono text-sm" placeholder="Collez vos réservations ici...">{{ raw_text }}</textarea>
+        <div class="mt-4 flex gap-3">
+          <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Générer la fiche</button>
+          {% if token %}
+          <a href="/download-pdf?token={{ token }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700">Télécharger le PDF</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded shadow p-4 mb-6">
+      <form method="post" action="/upload-image" enctype="multipart/form-data">
+        <label for="image_file" class="block text-sm font-medium text-gray-700 mb-2">Téléchargez une image de réservation</label>
+        <input type="file" id="image_file" name="file" accept="image/*" class="w-full border border-gray-300 rounded p-3" />
+        <div class="mt-4">
+          <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Extraire le texte</button>
+        </div>
+      </form>
+    </div>
+
+    {% if result_text %}
+    <div class="bg-white rounded shadow p-4">
+      <h2 class="text-xl font-semibold mb-3">Aperçu</h2>
+      <pre class="whitespace-pre-wrap font-mono text-sm">{{ result_text }}</pre>
+    </div>
+    {% endif %}
+
+    <div class="mt-8 text-sm text-gray-500">
+      <p>Conseil: séparez chaque groupe avec une ligne vide ou une ligne "---".</p>
+    </div>
+  </div>
+</body>
+</html>
